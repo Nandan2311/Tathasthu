@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b4fa5">
+  <title>One Important Question</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="desktop">
+    <section class="window" aria-labelledby="dialog-title">
+      <header class="titlebar">
+        <span id="dialog-title">Notification</span>
+      </header>
+      <div class="window-content question-content">
+        <div class="message-row">
+          <div class="icon hands" aria-hidden="true">🙏</div>
+          <h1>NANDAN IS OUR GOD</h1>
+        </div>
+        <p class="blessing-prompt">MAY GOD BLESS ME 🙏</p>
+        <div class="actions">
+          <a class="win-button" id="yes-button" href="page3.html">YES</a>
+          <button class="win-button" id="no-button" type="button">NO</button>
+        </div>
+      </div>
+    </section>
+    <p class="desktop-caption">Please choose wisely.</p>
+  </main>
+  <script>
+    // Every NO opens this same question page again, with no retry limit.
+    document.getElementById('no-button').addEventListener('click', function () {
+      const current = new URL(window.location.href);
+      const count = Number.parseInt(current.searchParams.get('again') || '0', 10);
+      current.searchParams.set('again', String(Number.isFinite(count) ? count + 1 : 1));
+      window.location.assign(current.href);
+    });
+  </script>
+</body>
+</html>
